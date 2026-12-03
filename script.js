@@ -1,370 +1,179 @@
-/* ===================================
-   Mahesh Raj Adimulam - Portfolio JavaScript
-   Smooth Interactions & Animations
-   =================================== */
+/* ===================================================================
+   Mahesh Raj Adimulam — Portfolio interactions
+   (The Three.js background lives in scene.js)
+   =================================================================== */
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all functionality
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.addEventListener('DOMContentLoaded', () => {
     initNavbar();
     initMobileMenu();
-    initSmoothScroll();
-    initScrollAnimations();
-    initBackToTop();
+    initReveal();
+    initTyped();
+    initCertIssuers();
+    initLightbox();
+    initScrollEffects();
     initContactForm();
-    initActiveNavHighlight();
 });
 
-/* ===================================
-   Navbar Scroll Effect
-   =================================== */
+/* ---------- Photo viewer (click photo to enlarge) ---------- */
+function initLightbox() {
+    const box = document.getElementById('lightbox');
+    if (!box) return;
+    const img = box.querySelector('img');
+    const open = (src, alt) => {
+        img.src = src; img.alt = alt || '';
+        box.hidden = false;
+        requestAnimationFrame(() => box.classList.add('open'));
+        document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+        box.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => { box.hidden = true; }, 300);
+    };
+    document.querySelectorAll('img[data-full]').forEach((el) => {
+        el.addEventListener('click', () => open(el.dataset.full, el.alt));
+    });
+    box.addEventListener('click', (e) => { if (e.target !== img) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+}
+
+/* ---------- Navbar ---------- */
 function initNavbar() {
     const navbar = document.getElementById('navbar');
-    
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
+    const links = document.querySelectorAll('.nav-links a');
+    const sections = [...document.querySelectorAll('header[id], section[id]')];
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id === 'achievements' ? 'education' : entry.target.id;
+            links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => io.observe(s));
+
+    const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
-/* ===================================
-   Mobile Menu Toggle
-   =================================== */
 function initMobileMenu() {
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    
-    hamburger.addEventListener('click', function() {
-        hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('navLinks');
+    const close = () => { btn.classList.remove('active'); menu.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !menu.classList.contains('active');
+        btn.classList.toggle('active', open);
+        menu.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', String(open));
     });
-
-    // Close menu when clicking a link
-    const navItems = navLinks.querySelectorAll('a');
-    navItems.forEach(function(item) {
-        item.addEventListener('click', function() {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', function(e) {
-        if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('active');
-        }
-    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) close(); });
 }
 
-/* ===================================
-   Smooth Scroll for Anchor Links
-   =================================== */
-function initSmoothScroll() {
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(function(link) {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
-            
-            if (targetElement) {
-                e.preventDefault();
-                
-                const navbarHeight = document.getElementById('navbar').offsetHeight;
-                const targetPosition = targetElement.offsetTop - navbarHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
+/* ---------- Reveal on scroll (staggered) ---------- */
+function initReveal() {
+    // Hero shows immediately; everything else reveals on scroll
+    document.querySelectorAll('.hero .reveal').forEach((el) => el.classList.add('in'));
+    const items = document.querySelectorAll('.reveal:not(.in)');
+    // stagger siblings inside grids
+    document.querySelectorAll('.projects-grid, .certifications-grid, .achievements-grid, .education-grid, .skills-bento, .hero-text').forEach((grid) => {
+        [...grid.querySelectorAll(':scope > .reveal')].forEach((el, i) => el.style.setProperty('--d', `${Math.min(i % 6, 5) * 0.08}s`));
     });
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((el) => io.observe(el));
 }
 
-/* ===================================
-   Scroll Animations (Intersection Observer)
-   =================================== */
-function initScrollAnimations() {
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
+/* ---------- Typed roles ---------- */
+function initTyped() {
+    const el = document.getElementById('typed');
+    if (!el) return;
+    const words = ['Software Developer', 'Project Research Scientist-I', 'Full Stack Engineer', 'Java • Spring Boot', 'React • Python'];
+    if (reduceMotion) { el.textContent = words[0]; return; }
+    let w = 0, c = 0, deleting = false;
+    const step = () => {
+        const word = words[w];
+        c += deleting ? -1 : 1;
+        el.textContent = word.slice(0, c);
+        let delay = deleting ? 40 : 85;
+        if (!deleting && c === word.length) { deleting = true; delay = 1600; }
+        else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+        setTimeout(step, delay);
     };
+    setTimeout(step, 900);
+}
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-up');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Observe elements for animation
-    const animateElements = document.querySelectorAll(
-        '.timeline-item, .project-card, .education-card, .certification-card, .skill-card, .about-content, .contact-content'
-    );
-
-    animateElements.forEach(function(el) {
-        el.style.opacity = '0';
-        observer.observe(el);
+/* ---------- Split certification issuer into a label ---------- */
+function initCertIssuers() {
+    document.querySelectorAll('.certification-card h4').forEach((h) => {
+        const text = h.textContent;
+        const i = text.indexOf(': ');
+        if (i < 0) return;
+        const issuer = document.createElement('span');
+        issuer.className = 'issuer';
+        issuer.textContent = text.slice(0, i);
+        h.textContent = text.slice(i + 2);
+        h.prepend(issuer);
     });
 }
 
-/* ===================================
-   Back to Top Button
-   =================================== */
-function initBackToTop() {
-    const backToTopBtn = document.getElementById('backToTop');
-    
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 500) {
-            backToTopBtn.classList.add('visible');
-        } else {
-            backToTopBtn.classList.remove('visible');
+/* ---------- Scroll progress, timeline fill, back-to-top ---------- */
+function initScrollEffects() {
+    const bar = document.getElementById('scrollProgress');
+    const fill = document.getElementById('timelineFill');
+    const timeline = document.getElementById('timeline');
+    const btt = document.getElementById('backToTop');
+    const ring = btt.querySelector('circle');
+    let ticking = false;
+
+    const update = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? scrollY / max : 0;
+        bar.style.transform = `scaleX(${p})`;
+        ring.style.strokeDashoffset = String(132 * (1 - p));
+        btt.classList.toggle('visible', scrollY > 500);
+        if (timeline && fill) {
+            const r = timeline.getBoundingClientRect();
+            const prog = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+            fill.style.height = `${prog * 100}%`;
         }
-    });
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
 
-    backToTopBtn.addEventListener('click', function() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
+    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-/* ===================================
-   Contact Form Handling
-   =================================== */
+/* ---------- Contact form (opens mail client) ---------- */
 function initContactForm() {
     const form = document.getElementById('contactForm');
-    
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = new FormData(form);
-            const data = {};
-            formData.forEach(function(value, key) {
-                data[key] = value;
-            });
-            
-            // Create mailto link (simple form submission)
-            const subject = encodeURIComponent(data.subject || 'Portfolio Contact');
-            const body = encodeURIComponent(
-                'Name: ' + data.name + '\n' +
-                'Email: ' + data.email + '\n\n' +
-                'Message:\n' + data.message
-            );
-            
-            // Open default email client
-            window.location.href = 'mailto:adimulammahesh417@gmail.com?subject=' + subject + '&body=' + body;
-            
-            // Show success message
-            showNotification('Message ready to send! Your email client will open.');
-            
-            // Reset form
-            form.reset();
-        });
-    }
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        const subject = encodeURIComponent(data.subject || 'Portfolio Contact');
+        const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\nMessage:\n${data.message}`);
+        window.location.href = `mailto:adimulammahesh417@gmail.com?subject=${subject}&body=${body}`;
+        showNotification('Message ready to send! Your email client will open.');
+        form.reset();
+    });
 }
 
-/* ===================================
-   Active Navigation Highlight
-   =================================== */
-function initActiveNavHighlight() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    
-    function highlightNavLink() {
-        const scrollPosition = window.scrollY + 100;
-        
-        sections.forEach(function(section) {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
-            
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navLinks.forEach(function(link) {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + sectionId) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    }
-    
-    window.addEventListener('scroll', highlightNavLink);
-    highlightNavLink();
-}
-
-/* ===================================
-   Notification System
-   =================================== */
 function showNotification(message) {
-    // Remove existing notification
-    const existingNotification = document.querySelector('.notification');
-    if (existingNotification) {
-        existingNotification.remove();
-    }
-    
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = 'notification';
-    notification.textContent = message;
-    
-    // Add styles
-    notification.style.cssText = `
-        position: fixed;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: #3182ce;
-        color: white;
-        padding: 15px 30px;
-        border-radius: 8px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        z-index: 10000;
-        animation: fadeInUp 0.3s ease;
-    `;
-    
-    document.body.appendChild(notification);
-    
-    // Remove after 3 seconds
-    setTimeout(function() {
-        notification.style.animation = 'fadeOut 0.3s ease forwards';
-        setTimeout(function() {
-            notification.remove();
-        }, 300);
-    }, 3000);
+    document.querySelector('.notification')?.remove();
+    const n = document.createElement('div');
+    n.className = 'notification';
+    n.innerHTML = '<i class="fas fa-circle-check"></i>';
+    n.append(message);
+    document.body.appendChild(n);
+    setTimeout(() => { n.style.transition = 'opacity .4s'; n.style.opacity = '0'; setTimeout(() => n.remove(), 400); }, 3000);
 }
-
-/* ===================================
-   Skill Cards Hover Effect
-   =================================== */
-function initSkillCards() {
-    const skillCards = document.querySelectorAll('.skill-card');
-    
-    skillCards.forEach(function(card) {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-5px)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0)';
-        });
-    });
-}
-
-/* ===================================
-   Project Cards Tilt Effect (Subtle)
-   =================================== */
-function initProjectCardsTilt() {
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    projectCards.forEach(function(card) {
-        card.addEventListener('mousemove', function(e) {
-            const rect = this.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            const rotateX = (y - centerY) / 20;
-            const rotateY = (centerX - x) / 20;
-            
-            this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
-        });
-    });
-}
-
-// Add fadeOut animation style
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeOut {
-        from {
-            opacity: 1;
-            transform: translateX(-50%);
-        }
-        to {
-            opacity: 0;
-            transform: translateX(-50%) translateY(-20px);
-        }
-    }
-`;
-document.head.appendChild(style);
-
-// Initialize additional features
-initSkillCards();
-// Uncomment below for 3D tilt effect (may affect performance on some devices)
-// initProjectCardsTilt();
-
-/* ===================================
-   Lazy Loading Images (if added later)
-   =================================== */
-function initLazyLoading() {
-    const lazyImages = document.querySelectorAll('img[data-src]');
-    
-    const imageObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                img.removeAttribute('data-src');
-                imageObserver.unobserve(img);
-            }
-        });
-    });
-    
-    lazyImages.forEach(function(img) {
-        imageObserver.observe(img);
-    });
-}
-
-/* ===================================
-   Typing Effect for Hero (Optional)
-   =================================== */
-function initTypingEffect() {
-    const subtitle = document.querySelector('.hero-subtitle');
-    const text = subtitle.textContent;
-    subtitle.textContent = '';
-    subtitle.style.borderRight = '2px solid #3182ce';
-    
-    let i = 0;
-    
-    function typeWriter() {
-        if (i < text.length) {
-            subtitle.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, 50);
-        } else {
-            setTimeout(function() {
-                subtitle.style.borderRight = 'none';
-            }, 1000);
-        }
-    }
-    
-    // Start typing after a delay
-    setTimeout(typeWriter, 1000);
-}
-
-// Uncomment to enable typing effect
-// initTypingEffect();
-
-console.log('Portfolio loaded successfully!');
-console.log('Made with ❤️ by Mahesh Raj Adimulam');
-

@@ -4,77 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mahesh Raj Adimulam | Software Developer & Project Research Scientist-I</title>
-    
-    <!-- Google Fonts -->
+    <meta name="description" content="Portfolio of Mahesh Raj Adimulam — Software Developer, Project Research Scientist-I and Full Stack Engineer (Java, Spring Boot, React, Python).">
+    <meta name="theme-color" content="#0b1220">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='.5' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M14 46V18l18 18 18-18v28' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Icons: Font Awesome + Devicon (colored tech logos) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+
     <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 <body>
-    <!-- Sticky Navigation -->
+    <!-- 3D background -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-fallback" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="container">
-            <a href="#home" class="logo">AM<span>R</span></a>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#summary">Summary</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
+        <div class="container nav-inner">
+            <a href="#home" class="logo" aria-label="Mahesh Raj Adimulam — Home">
+                <span class="logo-mark">AMR</span>
+                <span class="logo-text">Mahesh Raj<small>Software Developer</small></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active"><i class="fas fa-house"></i>Home</a></li>
+                <li><a href="#summary"><i class="fas fa-file-lines"></i>Summary</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i>About</a></li>
+                <li><a href="#skills"><i class="fas fa-code"></i>Skills</a></li>
+                <li><a href="#experience"><i class="fas fa-briefcase"></i>Experience</a></li>
+                <li><a href="#projects"><i class="fas fa-folder-open"></i>Projects</a></li>
+                <li><a href="#education"><i class="fas fa-graduation-cap"></i>Education</a></li>
+                <li><a href="#certifications"><i class="fas fa-certificate"></i>Certifications</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i>Contact</a></li>
             </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header>
-        <div class="hero-section" id="home">
-            <img src="./MPASSPHOTO - Copy.jpg" alt="Mahesh's Photo" class="profile-photo">
-            <h1>MAHESH RAJ ADIMULAM</h1>
-            <p>Software Developer • Project Research Scientist-I • Full Stack Engineer • Java • Spring Boot • React • Python</p>
-            <button class="cta-button" onclick="window.location.href='mailto:adimulammahesh417@gmail.com'">Contact Me</button>
+    <!-- Hero -->
+    <header class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="hero-badge reveal"><span class="pulse"></span> Open to opportunities</div>
+                <p class="hero-hello reveal">Hello, I'm</p>
+                <h1 class="hero-name reveal">
+                    <span class="line">MAHESH RAJ</span>
+                    <span class="line accent">ADIMULAM</span>
+                </h1>
+                <p class="hero-typed reveal">
+                    <span id="typed"></span><span class="caret"></span>
+                </p>
+                <p class="hero-roles reveal">Software Developer • Project Research Scientist-I • Full Stack Engineer • Java • Spring Boot • React • Python</p>
+                <div class="hero-cta reveal">
+                    <button class="btn btn-primary" onclick="window.location.href='mailto:adimulammahesh417@gmail.com'">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </button>
+                    <a href="#projects" class="btn btn-ghost"><i class="fas fa-rocket"></i> View Projects</a>
+                </div>
+                <div class="hero-socials reveal">
+                    <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/adimaheshraj" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="mailto:adimulammahesh417@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="tel:+919704221003" aria-label="Phone"><i class="fas fa-phone-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <figure class="hero-photo" id="hero-anchor">
+                    <img src="images/mahesh-portrait.jpg" alt="Mahesh Raj Adimulam" class="profile-photo" width="900" height="1020" data-full="images/mahesh-portrait.jpg">
+                    <figcaption class="photo-badge">
+                        <i class="fas fa-location-dot"></i> Hyderabad, India
+                    </figcaption>
+                </figure>
+            </div>
         </div>
+        <a href="#summary" class="scroll-hint" aria-label="Scroll down">
+            <span class="mouse"><span class="wheel"></span></span>
+            <span class="mono">scroll</span>
+        </a>
     </header>
 
+    <main>
     <!-- Professional Summary -->
-    <section class="summary section" id="summary">
+    <section class="section" id="summary">
         <div class="container">
-            <h2 class="section-title">Professional Summary</h2>
-            <div class="summary-card">
+            <div class="section-head reveal">
+                <span class="section-index">Summary</span>
+                <h2 class="section-title">Professional <span class="accent">Summary</span></h2>
+            </div>
+            <div class="summary-card glass reveal">
+                <i class="fas fa-quote-left summary-quote"></i>
                 <p>
                     Results-driven Software Developer and Project Research Scientist-I experienced in full-stack application
                     development with Java, Spring Boot, React, Node.js, and Python. Skilled in secure REST API design,
-                    PostgreSQL and MySQL database architecture, AWS, and Docker. Building research-driven healthcare
+                    PostgreSQL and MySQL database architecture, AWS cloud services, and Docker. AWS Certified Cloud Practitioner.
+                    Building research-driven healthcare
                     applications with DICOM/DICOMweb and multimodal clinical data, with a focus on security, scalability,
                     interoperability, and reliable data management.
                 </p>
+                <div class="summary-tags">
+                    <span><i class="fas fa-shield-halved"></i> Security</span>
+                    <span><i class="fas fa-up-right-and-down-left-from-center"></i> Scalability</span>
+                    <span><i class="fas fa-diagram-project"></i> Interoperability</span>
+                    <span><i class="fas fa-database"></i> Reliable Data</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="about section" id="about">
+    <!-- About -->
+    <section class="section" id="about">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
+            <div class="section-head reveal">
+                <span class="section-index">About</span>
+                <h2 class="section-title">About <span class="accent">Me</span></h2>
+            </div>
             <div class="about-content">
-                <div class="about-image">
-                    <img src="./MBM06970 (1).jpg" alt="Mahesh secondary" class="about-photo">
+                <div class="about-image reveal">
+                    <div class="about-frame">
+                        <img src="./MPASSPHOTO - Copy.jpg" alt="Mahesh Raj Adimulam" class="about-photo" width="360" height="420" loading="lazy" data-full="./MBM06970 (1).jpg">
+                    </div>
+                    <div class="about-card">
+                        <strong>Mahesh Raj Adimulam</strong>
+                        <span>Software Developer · Project Research Scientist-I</span>
+                    </div>
                 </div>
-                <div class="about-text">
+                <div class="about-text reveal">
                     <p>
                         I'm a Software Developer and Project Research Scientist-I with a background in Java, Spring Boot,
                         React, Node.js, and Python. I build secure full-stack applications and research-driven healthcare
@@ -87,29 +159,29 @@
                         design, database optimization, and Agile delivery practices.
                     </p>
                     <div class="about-info">
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fas fa-map-marker-alt"></i>
                             <span>Hyderabad, India</span>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fas fa-envelope"></i>
                             <span>adimulammahesh417@gmail.com</span>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fas fa-phone"></i>
                             <span>+91 9704221003</span>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fas fa-globe"></i>
-                            <a href="https://adimaheshraj.github.io/mahesh-portfolio/" target="_blank">Portfolio Website</a>
+                            <a href="https://adimaheshraj.github.io/mahesh-portfolio/" target="_blank" rel="noopener">Portfolio Website</a>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fab fa-linkedin"></i>
-                            <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank">LinkedIn Profile</a>
+                            <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" rel="noopener">LinkedIn Profile</a>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item glass">
                             <i class="fab fa-github"></i>
-                            <a href="https://github.com/adimaheshraj" target="_blank">GitHub Profile</a>
+                            <a href="https://github.com/adimaheshraj" target="_blank" rel="noopener">GitHub Profile</a>
                         </div>
                     </div>
                 </div>
@@ -117,72 +189,77 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="skills section" id="skills">
+    <!-- Skills -->
+    <section class="section" id="skills">
         <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Skills</span>
+                <h2 class="section-title">Technical <span class="accent">Skills</span></h2>
+            </div>
 
-            <div class="skills-category">
-                <h3><i class="fas fa-code"></i> Languages</h3>
-                <div class="skills-grid">
-                    <div class="skill-card"><i class="fab fa-python"></i><span>Python</span></div>
-                    <div class="skill-card"><i class="fab fa-java"></i><span>Java</span></div>
-                    <div class="skill-card"><i class="fas fa-code"></i><span>C</span></div>
-                    <div class="skill-card"><i class="fab fa-js"></i><span>JavaScript</span></div>
-                    <div class="skill-card"><i class="fas fa-code"></i><span>TypeScript</span></div>
-                    <div class="skill-card"><i class="fab fa-html5"></i><span>HTML</span></div>
-                    <div class="skill-card"><i class="fas fa-database"></i><span>SQL</span></div>
+            <div class="skills-bento">
+                <div class="skills-category glass reveal">
+                    <h3><span class="cat-icon"><i class="fas fa-code"></i></span> Languages</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+                        <div class="skill-card"><i class="devicon-java-plain colored"></i><span>Java</span></div>
+                        <div class="skill-card"><i class="devicon-c-plain colored"></i><span>C</span></div>
+                        <div class="skill-card"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+                        <div class="skill-card"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+                        <div class="skill-card"><i class="devicon-html5-plain colored"></i><span>HTML</span></div>
+                        <div class="skill-card"><i class="devicon-azuresqldatabase-plain colored"></i><span>SQL</span></div>
+                    </div>
+                </div>
+
+                <div class="skills-category glass reveal">
+                    <h3><span class="cat-icon"><i class="fas fa-layer-group"></i></span> Frameworks &amp; Libraries</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card"><i class="devicon-spring-plain colored"></i><span>Spring Boot</span></div>
+                        <div class="skill-card"><i class="devicon-react-original colored"></i><span>React</span></div>
+                        <div class="skill-card"><i class="devicon-nodejs-plain colored"></i><span>Node.js</span></div>
+                        <div class="skill-card"><i class="devicon-express-original"></i><span>Express.js</span></div>
+                        <div class="skill-card"><i class="devicon-tailwindcss-original colored"></i><span>Tailwind CSS</span></div>
+                        <div class="skill-card"><i class="devicon-bootstrap-plain colored"></i><span>Bootstrap</span></div>
+                    </div>
+                </div>
+
+                <div class="skills-category glass reveal">
+                    <h3><span class="cat-icon"><i class="fas fa-database"></i></span> Databases</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card"><i class="devicon-mysql-original colored"></i><span>MySQL</span></div>
+                        <div class="skill-card"><i class="devicon-postgresql-plain colored"></i><span>PostgreSQL</span></div>
+                        <div class="skill-card"><i class="devicon-mongodb-plain colored"></i><span>MongoDB</span></div>
+                        <div class="skill-card"><i class="devicon-firebase-plain colored"></i><span>Google Firebase</span></div>
+                    </div>
+                </div>
+
+                <div class="skills-category glass reveal">
+                    <h3><span class="cat-icon"><i class="fas fa-tools"></i></span> Cloud &amp; Tools</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card"><i class="devicon-amazonwebservices-plain-wordmark colored"></i><span>AWS Certified Cloud Practitioner</span></div>
+                        <div class="skill-card"><i class="devicon-docker-plain colored"></i><span>Docker</span></div>
+                        <div class="skill-card"><i class="devicon-git-plain colored"></i><span>Git/GitHub</span></div>
+                        <div class="skill-card"><i class="fas fa-plug fa-icon"></i><span>REST API</span></div>
+                        <div class="skill-card"><i class="fas fa-magnifying-glass-chart fa-icon"></i><span>OpenSearch</span></div>
+                        <div class="skill-card"><i class="fas fa-shield-alt fa-icon"></i><span>JWT</span></div>
+                        <div class="skill-card"><i class="fas fa-comments fa-icon"></i><span>Twilio</span></div>
+                    </div>
+                </div>
+
+                <div class="skills-category glass reveal">
+                    <h3><span class="cat-icon"><i class="fas fa-brain"></i></span> AI &amp; Healthcare Data</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card"><i class="fas fa-brain fa-icon"></i><span>AI &amp; Prompt Engineering</span></div>
+                        <div class="skill-card"><i class="fas fa-x-ray fa-icon"></i><span>DICOM/DICOMweb</span></div>
+                        <div class="skill-card"><i class="fas fa-microscope fa-icon"></i><span>Digital Pathology</span></div>
+                        <div class="skill-card"><i class="fas fa-notes-medical fa-icon"></i><span>Clinical Research Data</span></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="skills-category">
-                <h3><i class="fas fa-layer-group"></i> Frameworks & Libraries</h3>
-                <div class="skills-grid">
-                    <div class="skill-card"><i class="fas fa-leaf"></i><span>Spring Boot</span></div>
-                    <div class="skill-card"><i class="fab fa-react"></i><span>React</span></div>
-                    <div class="skill-card"><i class="fab fa-node-js"></i><span>Node.js</span></div>
-                    <div class="skill-card"><i class="fas fa-server"></i><span>Express.js</span></div>
-                    <div class="skill-card"><i class="fas fa-wind"></i><span>Tailwind CSS</span></div>
-                    <div class="skill-card"><i class="fas fa-palette"></i><span>Bootstrap</span></div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="fas fa-database"></i> Databases</h3>
-                <div class="skills-grid">
-                    <div class="skill-card"><i class="fas fa-database"></i><span>MySQL</span></div>
-                    <div class="skill-card"><i class="fas fa-database"></i><span>PostgreSQL</span></div>
-                    <div class="skill-card"><i class="fas fa-database"></i><span>MongoDB</span></div>
-                    <div class="skill-card"><i class="fab fa-google"></i><span>Google Firebase</span></div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="fas fa-tools"></i> Cloud & Tools</h3>
-                <div class="skills-grid">
-                    <div class="skill-card"><i class="fab fa-aws"></i><span>AWS (EC2, S3, RDS)</span></div>
-                    <div class="skill-card"><i class="fab fa-docker"></i><span>Docker</span></div>
-                    <div class="skill-card"><i class="fab fa-git-alt"></i><span>Git/GitHub</span></div>
-                    <div class="skill-card"><i class="fas fa-plug"></i><span>REST API</span></div>
-                    <div class="skill-card"><i class="fas fa-search"></i><span>OpenSearch</span></div>
-                    <div class="skill-card"><i class="fas fa-shield-alt"></i><span>JWT</span></div>
-                    <div class="skill-card"><i class="fas fa-comments"></i><span>Twilio</span></div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="fas fa-brain"></i> AI & Healthcare Data</h3>
-                <div class="skills-grid">
-                    <div class="skill-card"><i class="fas fa-brain"></i><span>AI & Prompt Engineering</span></div>
-                    <div class="skill-card"><i class="fas fa-x-ray"></i><span>DICOM/DICOMweb</span></div>
-                    <div class="skill-card"><i class="fas fa-microscope"></i><span>Digital Pathology</span></div>
-                    <div class="skill-card"><i class="fas fa-notes-medical"></i><span>Clinical Research Data</span></div>
-                </div>
-            </div>
-
-            <div class="skills-category">
-                <h3><i class="fas fa-users"></i> Core Competencies</h3>
-                <div class="competency-list">
+            <div class="competencies reveal">
+                <h3><span class="cat-icon"><i class="fas fa-users"></i></span> Core Competencies</h3>
+                <div class="competency-list" id="competencyList">
                     <span>REST APIs</span>
                     <span>Authentication</span>
                     <span>Secure API Design</span>
@@ -219,19 +296,27 @@
         </div>
     </section>
 
-    <!-- Experience Section -->
-    <section class="experience section" id="experience">
+    <!-- Experience -->
+    <section class="section" id="experience">
         <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Project Research Scientist-I</h3>
-                            <span class="company">Proton BioSystems Lab</span>
+            <div class="section-head reveal">
+                <span class="section-index">Experience</span>
+                <h2 class="section-title">Professional <span class="accent">Experience</span></h2>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"><i class="fas fa-flask"></i></div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-org">
+                            <img src="images/logos/proton-biosystems.png" alt="Proton BioSystems Lab logo" class="org-logo" width="56" height="56" loading="lazy">
+                            <div class="timeline-header">
+                                <h3>Project Research Scientist-I</h3>
+                                <span class="company">Proton BioSystems Lab</span>
+                            </div>
                         </div>
-                        <span class="timeline-date">November 2026 - Present | ICMR-Funded PRIDE-INDIA Project</span>
+                        <span class="timeline-date"><i class="far fa-calendar"></i> November 2026 - Present | ICMR-Funded PRIDE-INDIA Project</span>
                         <ul class="timeline-details">
                             <li>Contributing to PRIDE-INDIA, a multicentric clinical research registry managing clinical, radiological, and patient outcome data across healthcare institutions.</li>
                             <li>Developing full-stack application architecture, secure REST APIs, and PostgreSQL-based data workflows for structured clinical research.</li>
@@ -241,14 +326,17 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3>Associate Software Engineer</h3>
-                            <span class="company">SMARTBRIDGE</span>
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"><i class="fas fa-laptop-code"></i></div>
+                    <div class="timeline-content glass">
+                        <div class="timeline-org">
+                            <img src="images/logos/smartbridge.png" alt="SmartBridge logo" class="org-logo" width="56" height="56" loading="lazy">
+                            <div class="timeline-header">
+                                <h3>Associate Software Engineer</h3>
+                                <span class="company">THE SMARTBRIDGE</span>
+                            </div>
                         </div>
-                        <span class="timeline-date">May 2025 - November 2026</span>
+                        <span class="timeline-date"><i class="far fa-calendar"></i> May 2025 - November 2026</span>
                         <ul class="timeline-details">
                             <li>Developed 18+ REST APIs with JWT authentication for 20+ modules, reducing API latency by 35% and improving system security.</li>
                             <li>Architected and deployed scalable web applications using automated workflows, reducing deployment overhead by 20%.</li>
@@ -258,14 +346,14 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"><i class="fas fa-shield-halved"></i></div>
+                    <div class="timeline-content glass">
                         <div class="timeline-header">
                             <h3>Zero Trust Cloud Security Intern</h3>
                             <span class="company">Zscaler | AICTE Virtual Internship</span>
                         </div>
-                        <span class="timeline-date">May 2024 – Jul 2024</span>
+                        <span class="timeline-date"><i class="far fa-calendar"></i> May 2024 – Jul 2024</span>
                         <ul class="timeline-details">
                             <li>Applied Zero Trust Architecture principles to cloud applications, improving access control efficiency by 30%.</li>
                             <li>Configured Zscaler Private Access for 50+ users, streamlining identity verification and reducing unauthorized access attempts by 40%.</li>
@@ -274,14 +362,14 @@
                     </div>
                 </div>
 
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
+                <div class="timeline-item reveal">
+                    <div class="timeline-marker"><i class="fab fa-android"></i></div>
+                    <div class="timeline-content glass">
                         <div class="timeline-header">
                             <h3>Virtual Internship — Android Developer</h3>
                             <span class="company">AICTE / Google</span>
                         </div>
-                        <span class="timeline-date">Jan 2024 – Mar 2024</span>
+                        <span class="timeline-date"><i class="far fa-calendar"></i> Jan 2024 – Mar 2024</span>
                         <ul class="timeline-details">
                             <li>Completed a virtual internship focused on Android Application Development using modern frameworks and APIs.</li>
                             <li>Utilized Firebase integration to manage data and crafted intuitive mobile interfaces for users.</li>
@@ -292,220 +380,214 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="projects section" id="projects">
+    <!-- Projects -->
+    <section class="section" id="projects">
         <div class="container">
-            <h2 class="section-title">Projects</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Projects</span>
+                <h2 class="section-title">Featured <span class="accent">Projects</span></h2>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-hospital-user"></i></div>
+                <article class="project-card glass reveal featured">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-hospital-user"></i></div>
+                        <span class="project-num mono">01</span>
+                    </div>
                     <div class="project-content">
                         <h3>PRIDE-INDIA - Multicentric Clinical Research Registry</h3>
                         <p class="project-description">November 2026 - Present | ICMR-Funded Research Project</p>
-                        <div class="project-tech">
-                            <span>React.js</span>
-                            <span>Node.js</span>
-                            <span>Express.js</span>
-                            <span>PostgreSQL</span>
-                            <span>Docker</span>
-                            <span>DICOM/DICOMweb</span>
-                            <span>AWS</span>
-                        </div>
                         <ul class="project-features">
                             <li>Developing a secure, scalable registry for multicentric patient data, clinical metadata, radiological imaging, and research outcomes.</li>
                             <li>Building REST APIs and PostgreSQL data workflows, with Docker-based deployment workflows.</li>
                             <li>Supporting interoperability for clinical datasets, DICOM imaging, and digital pathology.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>React.js</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span><span>Docker</span><span>DICOM/DICOMweb</span><span>AWS</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                <article class="project-card glass reveal featured">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                        <span class="project-num mono">02</span>
+                    </div>
                     <div class="project-content">
                         <h3>Troven AI – Private Equity Intelligence Platform</h3>
                         <p class="project-description">Duration: January 2026 - September 2026</p>
-                        <div class="project-tech">
-                            <span>React.js</span>
-                            <span>Spring Boot</span>
-                            <span>Java</span>
-                            <span>PostgreSQL</span>
-                            <span>OpenSearch</span>
-                            <span>AWS</span>
-                            <span>Docker</span>
-                        </div>
                         <ul class="project-features">
                             <li>Developed scalable full-stack modules using React.js and Spring Boot.</li>
                             <li>Implemented RESTful APIs that reduced data processing latency.</li>
                             <li>Integrated OpenSearch for intelligent knowledge search and secure JWT authentication.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>React.js</span><span>Spring Boot</span><span>Java</span><span>PostgreSQL</span><span>OpenSearch</span><span>AWS</span><span>Docker</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="project-num mono">03</span>
+                    </div>
                     <div class="project-content">
                         <h3>Skill Wallet Bharat – AI-Powered Learning & Internship Platform</h3>
                         <p class="project-description">Duration: August 2025 - December 2025</p>
-                        <div class="project-tech">
-                            <span>MERN</span>
-                            <span>React.js</span>
-                            <span>Node.js</span>
-                            <span>Spring Boot</span>
-                            <span>Tailwind CSS</span>
-                            <span>MySQL</span>
-                            <span>JWT</span>
-                        </div>
                         <ul class="project-features">
                             <li>Constructed responsive frontend dashboards increasing user engagement and interface accessibility.</li>
                             <li>Implemented JWT authentication and optimized application performance to reduce server load by 15%.</li>
                             <li>Worked with MongoDB and MySQL for data persistence and application scalability.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>MERN</span><span>React.js</span><span>Node.js</span><span>Spring Boot</span><span>Tailwind CSS</span><span>MySQL</span><span>JWT</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                        <span class="project-num mono">04</span>
+                    </div>
                     <div class="project-content">
                         <h3>Book A Doctor</h3>
                         <p class="project-description">Online Appointment Booking System</p>
-                        <div class="project-tech">
-                            <span>Spring Boot</span>
-                            <span>React</span>
-                            <span>MySQL</span>
-                            <span>REST API</span>
-                        </div>
                         <ul class="project-features">
                             <li>Built 15+ REST APIs for doctors, patients, appointments, and scheduling.</li>
                             <li>Implemented JWT Authentication to secure access and reduce appointment scheduling time by 70%.</li>
                             <li>Used MySQL indexing for faster queries and improved booking performance.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Spring Boot</span><span>React</span><span>MySQL</span><span>REST API</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span class="project-num mono">05</span>
+                    </div>
                     <div class="project-content">
                         <h3>Walmart Clone</h3>
                         <p class="project-description">E-Commerce Web Application</p>
-                        <div class="project-tech">
-                            <span>Spring Boot</span>
-                            <span>React</span>
-                            <span>JWT</span>
-                            <span>MySQL</span>
-                            <span>Tailwind CSS</span>
-                        </div>
                         <ul class="project-features">
                             <li>Developed a full-stack shopping platform with cart management for concurrent users.</li>
                             <li>Integrated secure JWT-based backend APIs for authentication and fast response times.</li>
                             <li>Designed a responsive interface that improved mobile conversion rates.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Spring Boot</span><span>React</span><span>JWT</span><span>MySQL</span><span>Tailwind CSS</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-book-open-reader"></i></div>
+                        <span class="project-num mono">06</span>
+                    </div>
                     <div class="project-content">
                         <h3>Online Learning System</h3>
                         <p class="project-description">Course Management Platform</p>
-                        <div class="project-tech">
-                            <span>Spring Boot</span>
-                            <span>React</span>
-                            <span>MySQL</span>
-                            <span>REST API</span>
-                            <span>Tailwind CSS</span>
-                        </div>
                         <ul class="project-features">
                             <li>Engineered a learning platform for course enrollment, content access, and real-time progress tracking.</li>
                             <li>Automated resource management for instructors to streamline uploads and reduce administrative overhead.</li>
                             <li>Prioritized real-time monitoring to improve student course completion rates.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Spring Boot</span><span>React</span><span>MySQL</span><span>REST API</span><span>Tailwind CSS</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-home"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-home"></i></div>
+                        <span class="project-num mono">07</span>
+                    </div>
                     <div class="project-content">
                         <h3>House Rental Management System</h3>
                         <p class="project-description">Digital Property Platform</p>
-                        <div class="project-tech">
-                            <span>Spring Boot</span>
-                            <span>React</span>
-                            <span>MySQL</span>
-                            <span>REST API</span>
-                        </div>
                         <ul class="project-features">
                             <li>Developed a platform for listing properties and managing payment records efficiently.</li>
                             <li>Automated booking confirmations and property filtering to reduce manual processing time.</li>
                             <li>Optimized RESTful data transitions to improve frontend loading speed and responsiveness.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Spring Boot</span><span>React</span><span>MySQL</span><span>REST API</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <span class="project-num mono">08</span>
+                    </div>
                     <div class="project-content">
                         <h3>Urban Explorer Web Application</h3>
                         <p class="project-description">City Discovery Platform</p>
-                        <div class="project-tech">
-                            <span>Spring Boot</span>
-                            <span>Thymeleaf</span>
-                            <span>Bootstrap</span>
-                            <span>MySQL</span>
-                        </div>
                         <ul class="project-features">
                             <li>Designed a city exploration platform for monuments, cultural landmarks, and local attractions.</li>
                             <li>Developed map-based navigation and role-specific access for administrators and travelers.</li>
                             <li>Created a contribution system allowing users to upload new landmarks to the database.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Spring Boot</span><span>Thymeleaf</span><span>Bootstrap</span><span>MySQL</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-building"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-building"></i></div>
+                        <span class="project-num mono">09</span>
+                    </div>
                     <div class="project-content">
                         <h3>Hostel Management System</h3>
                         <p class="project-description">Accommodation Management</p>
-                        <div class="project-tech">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>MySQL</span>
-                        </div>
                         <ul class="project-features">
                             <li>Built a digital model to simplify room allocations, student information, and record management.</li>
                             <li>Automated administrative tasks and improved data accuracy through backend integration.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>MySQL</span>
+                        </div>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
+                <article class="project-card glass reveal">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-chart-bar"></i></div>
+                        <span class="project-num mono">10</span>
+                    </div>
                     <div class="project-content">
                         <h3>VisuaStat – Machine Learning Data Analysis App</h3>
                         <p class="project-description">Data Visualization and Analysis</p>
-                        <div class="project-tech">
-                            <span>Firebase</span>
-                            <span>FlutterFlow</span>
-                            <span>Python</span>
-                            <span>Machine Learning</span>
-                        </div>
                         <ul class="project-features">
                             <li>Deployed a data analysis application to help non-technical users visualize datasets and interpret statistical results.</li>
                             <li>Integrated Firebase for real-time data handling and user management.</li>
                         </ul>
+                        <div class="project-tech">
+                            <span>Firebase</span><span>FlutterFlow</span><span>Python</span><span>Machine Learning</span>
+                        </div>
                     </div>
-                </div>
-
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Education Section -->
-    <section class="education section" id="education">
+    <!-- Education -->
+    <section class="section" id="education">
         <div class="container">
-            <h2 class="section-title">Education</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Education</span>
+                <h2 class="section-title"><span class="accent">Education</span></h2>
+            </div>
             <div class="education-grid">
-                <div class="education-card">
+                <div class="education-card glass reveal">
                     <div class="education-icon"><i class="fas fa-graduation-cap"></i></div>
                     <div class="education-content">
                         <h3>BTech - Information Technology</h3>
@@ -517,10 +599,10 @@
                     </div>
                 </div>
 
-                <div class="education-card">
+                <div class="education-card glass reveal">
                     <div class="education-icon"><i class="fas fa-school"></i></div>
                     <div class="education-content">
-                        <h2>Intermediate</h2>
+                        <h3>Intermediate</h3>
                         <p class="institution">MPC(Maths,Physics,Chemistry)</p>
                         <p class="institution">Narayana Junior College, Hyderabad – India.</p>
                         <div class="education-details">
@@ -530,7 +612,7 @@
                     </div>
                 </div>
 
-                <div class="education-card">
+                <div class="education-card glass reveal">
                     <div class="education-icon"><i class="fas fa-book"></i></div>
                     <div class="education-content">
                         <h3>10th Standard</h3>
@@ -545,151 +627,141 @@
         </div>
     </section>
 
-    <section class="achievements section" id="achievements">
+    <!-- Achievements -->
+    <section class="section" id="achievements">
         <div class="container">
-            <h2 class="section-title">Achievements</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Achievements</span>
+                <h2 class="section-title"><span class="accent">Achievements</span></h2>
+            </div>
             <div class="achievements-grid">
-                <div class="achievement-card"><i class="fas fa-award"></i><span>Best NSS Student award in the University</span></div>
-                <div class="achievement-card"><i class="fas fa-user-tie"></i><span>Vice-President in ISTE student chapter</span></div>
-                <div class="achievement-card"><i class="fas fa-handshake"></i><span>NSS Unit Coordinator in the University</span></div>
-                <div class="achievement-card"><i class="fas fa-laptop-code"></i><span>Core team member, DAKSHA National Level Event (2023-24)</span></div>
-                <div class="achievement-card"><i class="fas fa-microphone"></i><span>Core team member, TEDx Hyderabad</span></div>
+                <div class="achievement-card glass reveal"><div class="ach-icon"><i class="fas fa-award"></i></div><span>Best NSS Student award in the University</span></div>
+                <div class="achievement-card glass reveal"><div class="ach-icon"><i class="fas fa-user-tie"></i></div><span>Vice-President in ISTE student chapter</span></div>
+                <div class="achievement-card glass reveal"><div class="ach-icon"><i class="fas fa-handshake"></i></div><span>NSS Unit Coordinator in the University</span></div>
+                <div class="achievement-card glass reveal"><div class="ach-icon"><i class="fas fa-laptop-code"></i></div><span>Core team member, DAKSHA National Level Event (2023-24)</span></div>
+                <div class="achievement-card glass reveal"><div class="ach-icon"><i class="fas fa-microphone"></i></div><span>Core team member, TEDx Hyderabad</span></div>
             </div>
         </div>
     </section>
 
-    <section class="certifications section" id="certifications">
+    <!-- Certifications -->
+    <section class="section" id="certifications">
         <div class="container">
-            <h2 class="section-title">Certifications</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Certifications</span>
+                <h2 class="section-title"><span class="accent">Certifications</span></h2>
+            </div>
             <div class="certifications-grid">
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>MongoDB: MongoDB Certified Associate Developer (Node.js)</h4><span class="cert-date">Issued Feb 2026</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Amazon Web Services (AWS): AWS Academy Graduate - Generative AI Foundations</h4><span class="cert-date">Issued Apr 2026</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>MongoDB: MongoDB Certified Associate Developer (Java)</h4><span class="cert-date">Issued Jan 2026</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Wipro: TalentNeXT: Java Full Stack Development</h4><span class="cert-date">Issued Oct 2024</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Udemy: Data Structures and Algorithms in Java (DSA)</h4><span class="cert-date">Issued Nov 2024</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Udemy: Hibernate – Advanced Development Techniques</h4><span class="cert-date">Issued May 2024</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Cisco: CCNAv7 – Introduction to Networks</h4><span class="cert-date">Issued Apr 2024</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Cisco: Introduction to Cybersecurity</h4><span class="cert-date">Issued Dec 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Infosys: DEVASC – Coding, Testing & Managing Cisco Devices</h4><span class="cert-date">Issued Jun 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Infosys: MongoDB with Python</h4><span class="cert-date">Issued Jun 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Infosys: Java & Runtime</h4><span class="cert-date">Issued Jun 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Infosys: Mastering Python</h4><span class="cert-date">Issued May 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Infosys: Basics of Python</h4><span class="cert-date">Issued May 2023</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>Zscaler Academy: Fundamentals of Cybersecurity (EDU-102)</h4><span class="cert-date">Valid until May 2026</span></div>
-                <div class="certification-card"><i class="fas fa-certificate"></i><h4>IBM SkillsBuild: Getting Started with Threat Intelligence and Hunting</h4><span class="cert-date">Issued Apr 2023</span></div>
+                <div class="certification-card glass reveal" data-issuer="aws"><i class="fab fa-aws"></i><h4>Amazon Web Services (AWS): AWS Certified Cloud Practitioner</h4><span class="cert-date">Issued Dec 2026</span></div>
+                <div class="certification-card glass reveal" data-issuer="mongodb"><i class="devicon-mongodb-plain"></i><h4>MongoDB: MongoDB Certified Associate Developer (Node.js)</h4><span class="cert-date">Issued Feb 2026</span></div>
+                <div class="certification-card glass reveal" data-issuer="aws"><i class="fab fa-aws"></i><h4>Amazon Web Services (AWS): AWS Academy Graduate - Generative AI Foundations</h4><span class="cert-date">Issued Apr 2026</span></div>
+                <div class="certification-card glass reveal" data-issuer="mongodb"><i class="devicon-mongodb-plain"></i><h4>MongoDB: MongoDB Certified Associate Developer (Java)</h4><span class="cert-date">Issued Jan 2026</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Wipro: TalentNeXT: Java Full Stack Development</h4><span class="cert-date">Issued Oct 2024</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Udemy: Data Structures and Algorithms in Java (DSA)</h4><span class="cert-date">Issued Nov 2024</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Udemy: Hibernate – Advanced Development Techniques</h4><span class="cert-date">Issued May 2024</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-network-wired"></i><h4>Cisco: CCNAv7 – Introduction to Networks</h4><span class="cert-date">Issued Apr 2024</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-user-shield"></i><h4>Cisco: Introduction to Cybersecurity</h4><span class="cert-date">Issued Dec 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Infosys: DEVASC – Coding, Testing & Managing Cisco Devices</h4><span class="cert-date">Issued Jun 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Infosys: MongoDB with Python</h4><span class="cert-date">Issued Jun 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Infosys: Java & Runtime</h4><span class="cert-date">Issued Jun 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Infosys: Mastering Python</h4><span class="cert-date">Issued May 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-certificate"></i><h4>Infosys: Basics of Python</h4><span class="cert-date">Issued May 2023</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-shield-virus"></i><h4>Zscaler Academy: Fundamentals of Cybersecurity (EDU-102)</h4><span class="cert-date">Valid until May 2026</span></div>
+                <div class="certification-card glass reveal"><i class="fas fa-user-secret"></i><h4>IBM SkillsBuild: Getting Started with Threat Intelligence and Hunting</h4><span class="cert-date">Issued Apr 2023</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="contact section" id="contact">
+    <!-- Contact -->
+    <section class="section" id="contact">
         <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
+            <div class="section-head reveal">
+                <span class="section-index">Contact</span>
+                <h2 class="section-title">Get In <span class="accent">Touch</span></h2>
+            </div>
             <div class="contact-content">
-                <div class="contact-info">
+                <div class="contact-info reveal">
                     <h3>Let's Connect</h3>
                     <p>Feel free to reach out for collaborations, job opportunities, or just to say hello!</p>
-                    
+
                     <div class="contact-details">
-                        <div class="contact-item">
+                        <div class="contact-item glass">
                             <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <h4>Location</h4>
-                                <p>Hyderabad, India</p>
-                            </div>
+                            <div><h4>Location</h4><p>Hyderabad, India</p></div>
                         </div>
-                        <div class="contact-item">
+                        <div class="contact-item glass">
                             <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>adimulammahesh417@gmail.com</p>
-                            </div>
+                            <div><h4>Email</h4><p>adimulammahesh417@gmail.com</p></div>
                         </div>
-                        <div class="contact-item">
+                        <div class="contact-item glass">
                             <i class="fas fa-phone"></i>
-                            <div>
-                                <h4>Phone</h4>
-                                <p>+91 9704221003</p>
-                            </div>
+                            <div><h4>Phone</h4><p>+91 9704221003</p></div>
                         </div>
-                        <div class="contact-item">
+                        <div class="contact-item glass">
                             <i class="fas fa-globe"></i>
-                            <div>
-                                <h4>Website</h4>
-                                <p><a href="https://adimaheshraj.github.io/mahesh-portfolio/" target="_blank">adimaheshraj.github.io/mahesh-portfolio/</a></p>
-                            </div>
+                            <div><h4>Website</h4><p><a href="https://adimaheshraj.github.io/mahesh-portfolio/" target="_blank" rel="noopener">adimaheshraj.github.io/mahesh-portfolio/</a></p></div>
                         </div>
                     </div>
 
                     <div class="social-links">
-                        <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/adimaheshraj" target="_blank" class="social-link" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:adimulammahesh417@gmail.com" class="social-link" title="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="tel:+919704221003" class="social-link" title="Phone">
-                            <i class="fas fa-phone-alt"></i>
-                        </a>
+                        <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/adimaheshraj" target="_blank" rel="noopener" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="mailto:adimulammahesh417@gmail.com" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="tel:+919704221003" class="social-link" title="Phone"><i class="fas fa-phone-alt"></i></a>
                     </div>
                 </div>
-                
-                <form class="contact-form" id="contactForm">
+
+                <form class="contact-form glass reveal" id="contactForm">
+                    <div class="form-head"><i class="fas fa-envelope-open-text"></i> Send a message</div>
                     <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <input type="text" id="name" name="name" placeholder=" " required>
+                        <label for="name"><i class="fas fa-user"></i> Your Name</label>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <input type="email" id="email" name="email" placeholder=" " required>
+                        <label for="email"><i class="fas fa-at"></i> Your Email</label>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Subject">
+                        <input type="text" id="subject" name="subject" placeholder=" ">
+                        <label for="subject"><i class="fas fa-tag"></i> Subject</label>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        <textarea id="message" name="message" placeholder=" " rows="5" required></textarea>
+                        <label for="message"><i class="fas fa-message"></i> Your Message</label>
                     </div>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary btn-block">
                         <i class="fas fa-paper-plane"></i> Send Message
                     </button>
                 </form>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <span>MRA</span>
-                </div>
-                <p class="footer-text">
-                    © 2025 Mahesh Raj Adimulam. Built with passion and dedication.
-                </p>
-                <div class="footer-social">
-                    <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://github.com/adimaheshraj" target="_blank" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="mailto:adimulammahesh417@gmail.com" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
+        <div class="container footer-content">
+            <div class="footer-logo"><span class="accent">MRA</span></div>
+            <p class="footer-text">© 2025 Mahesh Raj Adimulam. Built with passion and dedication.</p>
+            <div class="footer-social">
+                <a href="https://linkedin.com/in/adimulam-mahesh-raj-54b3a7267" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/adimaheshraj" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="mailto:adimulammahesh417@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+        <button class="lightbox-close" aria-label="Close photo"><i class="fas fa-xmark"></i></button>
+        <img src="" alt="Mahesh Raj Adimulam">
+    </div>
+
     <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 48 48" class="btt-ring"><circle cx="24" cy="24" r="21"/></svg>
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- Custom JavaScript -->
     <script src="script.js"></script>
+    <script type="module" src="scene.js"></script>
 </body>
 </html>
-
